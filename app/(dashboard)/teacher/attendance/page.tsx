@@ -67,20 +67,22 @@ export default function AttendancePage() {
                                 <td className="p-4 font-medium">{student.name}</td>
                                 <td className="p-4 flex justify-center gap-2">
                                     {["Present", "Absent", "Late"].map((status) => (
-                                        <button
+                                        <motion.button
                                             key={status}
+                                            whileTap={{ scale: 0.9 }}
+                                            layout
                                             onClick={() => toggleStatus(student.id, status)}
                                             className={cn(
-                                                "px-3 py-1 rounded-full text-xs font-semibold border transition-all",
+                                                "px-3 py-1 rounded-full text-xs font-semibold border transition-all relative overflow-hidden",
                                                 student.status === status
-                                                    ? status === "Present" ? "bg-green-500 text-white border-green-500"
-                                                        : status === "Absent" ? "bg-red-500 text-white border-red-500"
-                                                            : "bg-yellow-500 text-white border-yellow-500"
+                                                    ? status === "Present" ? "bg-green-500 text-white border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]"
+                                                        : status === "Absent" ? "bg-red-500 text-white border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.4)]"
+                                                            : "bg-yellow-500 text-white border-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.4)]"
                                                     : "bg-transparent border-gray-300 text-gray-500 hover:border-gray-400"
                                             )}
                                         >
                                             {status}
-                                        </button>
+                                        </motion.button>
                                     ))}
                                 </td>
                             </tr>

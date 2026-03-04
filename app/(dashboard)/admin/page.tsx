@@ -1,22 +1,26 @@
 "use client";
 
 import { AttendanceChart } from "@/components/dashboard/AttendanceChart";
+import { FeeAnalyticsChart } from "@/components/dashboard/FeeAnalyticsChart";
 import { InfoCard } from "@/components/ui/InfoCard";
 import { Building2, CreditCard, Users, GraduationCap } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
-export default function AdminDashboard() {
-    const container = {
+export default function AdminDashboardPage() {
+    const container: Variants = {
         hidden: { opacity: 0 },
         show: {
             opacity: 1,
-            transition: { staggerChildren: 0.1 }
+            transition: {
+                staggerChildren: 0.1,
+                delayChildren: 0.1
+            }
         }
     };
 
-    const item = {
-        hidden: { y: 20, opacity: 0 },
-        show: { y: 0, opacity: 1 }
+    const item: Variants = {
+        hidden: { y: 30, scale: 0.95, opacity: 0 },
+        show: { y: 0, scale: 1, opacity: 1, transition: { type: "spring", stiffness: 100, damping: 15 } }
     };
 
     return (
@@ -57,8 +61,7 @@ export default function AdminDashboard() {
                 <motion.div variants={item} className="lg:col-span-2 p-6 bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-xl">
                     <h3 className="text-lg font-bold mb-4">Institute Analytics</h3>
                     <div className="h-64 flex items-center justify-center text-gray-500">
-                        {/* Placeholder for a complex bar chart */}
-                        [Analytics Graph Placeholder - Fee Collection vs Expenses]
+                        <FeeAnalyticsChart />
                     </div>
                 </motion.div>
 

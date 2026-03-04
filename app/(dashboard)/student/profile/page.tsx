@@ -5,6 +5,8 @@ import { Camera, Mail, MapPin, Phone, Save, User } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
+import { IdCard3D } from "@/components/3d/IdCard3D";
+
 export default function ProfilePage() {
     const { user } = useAuthStore();
     const [isEditing, setIsEditing] = useState(false);
@@ -51,6 +53,10 @@ export default function ProfilePage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {/* Left Column: Progress & Quick Info */}
                 <div className="space-y-6">
+                    <div className="bg-[#0f172a] border border-white/10 rounded-3xl shadow-lg ring-1 ring-white/10 overflow-hidden">
+                        <IdCard3D name={user?.name || "John Doe"} role="Student" department="Computer Science" idNumber="CS2024001" accentColor="#3b82f6" />
+                    </div>
+
                     <div className="p-6 bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-lg">
                         <h3 className="font-semibold mb-4">Profile Completion</h3>
                         <div className="flex items-center justify-between text-sm mb-2">

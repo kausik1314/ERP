@@ -1,22 +1,28 @@
 "use client";
 
+import { useAuthStore } from "@/lib/store/useAuthStore";
 import { AttendanceChart } from "@/components/dashboard/AttendanceChart";
 import { InfoCard } from "@/components/ui/InfoCard";
 import { BookOpen, Calendar, CheckSquare, Users } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
-export default function TeacherDashboard() {
-    const container = {
+export default function TeacherDashboardPage() {
+    const { user } = useAuthStore();
+
+    const container: Variants = {
         hidden: { opacity: 0 },
         show: {
             opacity: 1,
-            transition: { staggerChildren: 0.1 }
+            transition: {
+                staggerChildren: 0.1,
+                delayChildren: 0.1
+            }
         }
     };
 
-    const item = {
-        hidden: { y: 20, opacity: 0 },
-        show: { y: 0, opacity: 1 }
+    const item: Variants = {
+        hidden: { y: 30, scale: 0.95, opacity: 0 },
+        show: { y: 0, scale: 1, opacity: 1, transition: { type: "spring", stiffness: 100, damping: 15 } }
     };
 
     return (
@@ -70,7 +76,7 @@ export default function TeacherDashboard() {
                             { time: "02:00 - 03:00", subject: "Algorithms", class: "Class CS-A", room: "Hall A", color: "border-l-4 border-l-pink-500" },
                             { time: "04:00 - 05:00", subject: "Project Review", class: "Final Year", room: "Conference", color: "border-l-4 border-l-blue-500" }
                         ].map((cls, idx) => (
-                            <div key={idx} className={`p-4 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors flex justify-between items-center ${cls.color}`}>
+                            <div key={idx} className={`p - 4 bg - white / 5 rounded - xl border border - white / 10 hover: bg - white / 10 transition - colors flex justify - between items - center ${cls.color} `}>
                                 <div>
                                     <h4 className="font-bold text-lg">{cls.subject}</h4>
                                     <p className="text-sm text-gray-500">{cls.class} • {cls.room}</p>

@@ -6,24 +6,28 @@ import { InfoCard } from "@/components/ui/InfoCard";
 import { useAuthStore } from "@/lib/store/useAuthStore";
 import { cn } from "@/lib/utils";
 import { BookOpen, Calendar, Clock, CreditCard, GraduationCap, TrendingUp } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
-export default function StudentDashboard() {
+export default function StudentDashboardPage() {
     const { user } = useAuthStore();
 
-    const container = {
+    // Default to a fallback name if undefined
+    const userName = user?.name || "John Doe";
+
+    const container: Variants = {
         hidden: { opacity: 0 },
         show: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.1
+                staggerChildren: 0.1,
+                delayChildren: 0.1
             }
         }
     };
 
-    const item = {
-        hidden: { y: 20, opacity: 0 },
-        show: { y: 0, opacity: 1 }
+    const item: Variants = {
+        hidden: { y: 30, scale: 0.95, opacity: 0 },
+        show: { y: 0, scale: 1, opacity: 1, transition: { type: "spring", stiffness: 100, damping: 15 } }
     };
 
     return (
